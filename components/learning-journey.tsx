@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AudioPlayer } from '@/components/audio-player';
+import { absoluteUrl } from '@/lib/site-url';
 import { namePath } from '@/lib/slug';
 import {
   LEARNING_LESSONS,
@@ -305,7 +306,7 @@ export function LearningJourney({
               Copy lesson link
             </button>
             <a
-              href={'https://wa.me/?text=' + encodeURIComponent('Discover ' + lesson.name + ' with NAMES of G_D: ' + 'https://namesofgod.kanmiobasa.com' + currentUrl)}
+              href={'https://wa.me/?text=' + encodeURIComponent('Discover ' + lesson.name + ' with NAMES of G_D: ' + absoluteUrl(currentUrl))}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"

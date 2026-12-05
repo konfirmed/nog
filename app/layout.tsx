@@ -1,4 +1,4 @@
-import { siteUrl } from '@/lib/site-url';
+import { siteUrl, mounted } from '@/lib/site-url';
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import { OrganizationJsonLd } from "@/components/json-ld";
@@ -16,7 +16,7 @@ const defaultUrl = siteUrl;
 
 export const metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "NAMES of G_D Across Cultures",
+  title: mounted ? "Names of God | Dabanna" : "NAMES of G_D Across Cultures",
   description: "A collection of names of G_D across different cultures and languages.",
   openGraph: {
     title: "NAMES of G_D Across Cultures",
@@ -36,7 +36,7 @@ export const metadata = {
     title: "Names of G_D",
     statusBarStyle: "black-translucent",
   },
-  robots: {
+  robots: mounted ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {
@@ -66,25 +66,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geistSans.className} suppressHydrationWarning>
+    <html lang="en" className={geistSans.className + (mounted ? " dabanna-mounted" : "")} suppressHydrationWarning>
       <head>
         <OrganizationJsonLd />
       </head>
       <body className="bg-background text-foreground">
-        <ServiceWorkerRegister />
+        {!mounted && <ServiceWorkerRegister />}
         <WebMCPTools />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme={mounted ? "light" : "system"}
           enableSystem
           disableTransitionOnChange
         >
           <I18nProvider>
+            {mounted && <div className="dabanna-platform-bar"><a className="dabanna-wordmark" href="https://dabanna.org/">dabanna.</a><nav aria-label="Dabanna sections">{[["/","Today"],["/feed","Scroll"],["/bible","Bible"],["/timeline","Timeline"],["/names-of-god","Names of God"]].map(([path,label]) => <a key={path} href={path === "/names-of-god" ? "/names-of-god" : "https://dabanna.org" + path} aria-current={path === "/names-of-god" ? "page" : undefined}>{label}</a>)}</nav></div>}
             <main className="min-h-screen flex flex-col items-center">
               <div className="flex-1 w-full flex flex-col gap-5 items-center">
-                <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-                  <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-                    <div className="flex gap-4 items-center font-semibold">
+                <nav className="w-full flex justify-center border-b border-b-foreground/10 min-h-16">
+                  <div className="w-full max-w-5xl flex flex-wrap gap-3 justify-between items-center p-3 px-5 text-sm">
+                    <div className="flex flex-wrap gap-3 items-center font-semibold">
                       <Link href={"/"} className="flex items-center">
                         <span>NAMES of G</span>
                         <Logo size={14} className="mx-0.5" />

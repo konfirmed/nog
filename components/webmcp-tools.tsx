@@ -1,5 +1,6 @@
 'use client';
 
+import { mountedPath } from '@/lib/site-url';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -44,7 +45,7 @@ export function WebMCPTools() {
         if (args.language) params.set('language', args.language);
         if (args.attributes) params.set('attributes', args.attributes);
 
-        const res = await fetch(`/api/names?${params.toString()}`);
+        const res = await fetch(mountedPath(`/api/names?${params.toString()}`));
         const data = await res.json();
         return {
           content: [
@@ -84,7 +85,7 @@ export function WebMCPTools() {
         required: ['name_id'],
       },
       async execute(args: { name_id: string }) {
-        const res = await fetch(`/api/names/${encodeURIComponent(args.name_id)}`);
+        const res = await fetch(mountedPath(`/api/names/${encodeURIComponent(args.name_id)}`));
         if (!res.ok) {
           return { content: [{ type: 'text', text: 'Name not found' }] };
         }

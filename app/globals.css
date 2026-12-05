@@ -67,3 +67,13 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Dabanna mounted experience only: linen, green pastures and gold. */
+.dabanna-mounted { --background: 44 44% 95%; --foreground: 144 13% 15%; --card: 0 0% 100%; --card-foreground: 144 13% 15%; --popover: 44 44% 95%; --popover-foreground: 144 13% 15%; --primary: 155 33% 20%; --primary-foreground: 44 44% 95%; --secondary: 44 24% 90%; --secondary-foreground: 155 33% 20%; --muted: 44 24% 90%; --muted-foreground: 150 9% 34%; --accent: 44 24% 90%; --accent-foreground: 155 33% 20%; --border: 42 19% 82%; --input: 42 19% 82%; --ring: 155 33% 20%; --radius: .85rem; }
+.dabanna-mounted.dark { --background: 153 24% 9%; --foreground: 40 36% 92%; --card: 146 20% 16%; --card-foreground: 40 36% 92%; --popover: 146 20% 16%; --popover-foreground: 40 36% 92%; --primary: 40 61% 72%; --primary-foreground: 153 24% 9%; --secondary: 146 20% 16%; --secondary-foreground: 40 36% 92%; --muted: 146 20% 16%; --muted-foreground: 101 14% 72%; --accent: 146 20% 16%; --accent-foreground: 40 61% 72%; --border: 146 14% 26%; --input: 146 14% 26%; --ring: 40 61% 72%; }
+.dabanna-platform-bar { max-width: 64rem; margin: auto; padding: .75rem 1.25rem; border-bottom: 1px solid hsl(var(--border)); }
+.dabanna-wordmark { display: inline-flex; min-height: 44px; align-items: center; font: 700 1.8rem Georgia,serif; letter-spacing: -.04em; color:hsl(var(--primary)); }
+.dabanna-platform-bar nav { display:flex; gap: .5rem; overflow-x:auto; }
+.dabanna-platform-bar nav a { display:flex; align-items:center; min-height:44px; padding: .35rem .7rem; white-space:nowrap; font-size:.875rem; }
+.dabanna-platform-bar nav a[aria-current=page] { color:hsl(var(--primary)); font-weight:700; border-bottom:2px solid currentColor; }
+.dabanna-platform-bar a:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:-2px; }
