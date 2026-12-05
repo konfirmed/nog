@@ -1,9 +1,12 @@
 {
   "version": 1,
-  "include": ["/*"],
+  "include": [
+    "/*"
+  ],
   "exclude": [
     "/_next/static/*",
     "/favicon.ico",
-    "/sw.js"
+    "/sw.js",
+    "/names-of-god/_next/static/*"
   ]
 }
