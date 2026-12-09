@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 
-export const dynamic = "force-dynamic";
+// This image is identical for every request; render it at build time.
+export const dynamic = "force-static";
 
 export const alt = "NAMES of G_D Across Cultures";
 export const size = {
