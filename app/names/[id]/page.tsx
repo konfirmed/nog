@@ -71,9 +71,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       description: `Discover the meaning and significance of ${data.name}, a ${language} name of G_D meaning "${data.meaning}".`,
       url: canonicalUrl,
       type: 'article',
+      images: [{ url: `${siteUrl}/social-card.png`, width: 1200, height: 630, alt: 'NAMES of G_D Across Cultures' }],
     },
     twitter: {
       card: 'summary_large_image',
+      images: [`${siteUrl}/social-card.png`],
       title: `${data.name} - ${language} Name of G_D`,
       description: `${data.name} means "${data.meaning}" in ${language}.`,
     },
