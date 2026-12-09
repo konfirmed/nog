@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     description: 'Explore sacred names of G_D from cultures and languages around the world. Discover meanings, pronunciations, and cultural connections.',
     url: defaultUrl,
     type: 'website',
+    images: [{ url: `${siteUrl}/social-card.png`, width: 1200, height: 630, alt: 'NAMES of G_D Across Cultures' }],
   },
 };
 
