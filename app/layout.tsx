@@ -25,9 +25,11 @@ export const metadata = {
     siteName: "NAMES of G_D Across Cultures",
     locale: "en_US",
     type: "website",
+    images: [{ url: `${siteUrl}/social-card.png`, width: 1200, height: 630, alt: "NAMES of G_D Across Cultures" }],
   },
   twitter: {
     card: "summary_large_image",
+    images: [`${siteUrl}/social-card.png`],
     title: "NAMES of G_D Across Cultures",
     description: "A collection of names of G_D across different cultures and languages.",
   },

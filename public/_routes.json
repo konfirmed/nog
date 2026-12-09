@@ -7,6 +7,8 @@
     "/_next/static/*",
     "/favicon.ico",
     "/sw.js",
-    "/names-of-god/_next/static/*"
+    "/names-of-god/_next/static/*",
+    "/social-card.png",
+    "/names-of-god/social-card.png"
   ]
 }
