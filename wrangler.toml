@@ -5,8 +5,3 @@ compatibility_flags = ["nodejs_compat"]
 
 # For Cloudflare Pages
 pages_build_output_dir = ".open-next"
-
-# Environment variables (add your Supabase credentials in Cloudflare dashboard)
-# [vars]
-# NEXT_PUBLIC_SUPABASE_URL = ""
-# NEXT_PUBLIC_SUPABASE_ANON_KEY = ""
